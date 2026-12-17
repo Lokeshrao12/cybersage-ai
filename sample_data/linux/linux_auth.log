@@ -1,0 +1,9 @@
+2026-12-16T09:05:01Z auth-bastion-01 sshd[4102]: Failed password for invalid user deploy from 203.0.113.77 port 51204 ssh2
+2026-12-16T09:05:04Z auth-bastion-01 sshd[4102]: Failed password for invalid user deploy from 203.0.113.77 port 51205 ssh2
+2026-12-16T09:05:07Z auth-bastion-01 sshd[4102]: Failed password for opsadmin from 203.0.113.77 port 51206 ssh2
+2026-12-16T09:05:10Z auth-bastion-01 sshd[4102]: Failed password for opsadmin from 203.0.113.77 port 51207 ssh2
+2026-12-16T09:05:13Z auth-bastion-01 sshd[4102]: Failed password for opsadmin from 203.0.113.77 port 51208 ssh2
+2026-12-16T09:05:16Z auth-bastion-01 sshd[4102]: Failed password for opsadmin from 203.0.113.77 port 51209 ssh2
+2026-12-16T09:05:21Z auth-bastion-01 sshd[4102]: Accepted password for opsadmin from 203.0.113.77 port 51210 ssh2
+2026-12-16T09:05:45Z auth-bastion-01 sudo: opsadmin : TTY=pts/1 ; PWD=/home/opsadmin ; USER=root ; COMMAND=/bin/bash
+2026-12-16T09:06:12Z auth-bastion-01 useradd[4188]: new user: name=syshealth, UID=1099, GID=1099, home=/home/syshealth, shell=/bin/bash

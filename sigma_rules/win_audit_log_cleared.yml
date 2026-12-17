@@ -1,0 +1,17 @@
+title: Windows Security Audit Log Cleared (Event ID 1102)
+id: sigma-win-audit-log-cleared
+status: stable
+description: Detects clearing of the Windows Security event log, a strong indicator of defense evasion.
+logsource:
+  product: windows
+  category: defense_evasion
+detection:
+  selection:
+    EventID: "1102"
+  condition: selection
+level: critical
+classification: confirmed_evidence
+confidence: 0.94
+tags:
+  - attack.defense_evasion
+  - attack.t1070

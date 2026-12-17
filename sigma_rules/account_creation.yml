@@ -1,0 +1,18 @@
+title: Unexpected Local Account Creation (Windows 4720 / Linux useradd)
+id: sigma-account-creation
+status: stable
+description: Detects creation of new local user accounts on Windows or Linux endpoints for potential persistence.
+logsource:
+  category: account_management
+detection:
+  selection:
+    event_id:
+      - "4720"
+      - "LINUX_USERADD"
+  condition: selection
+level: high
+classification: suspicious_indicator
+confidence: 0.80
+tags:
+  - attack.persistence
+  - attack.t1136

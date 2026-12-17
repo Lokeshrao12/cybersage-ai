@@ -1,0 +1,12 @@
+[
+  {"timestamp": "2026-12-16T08:10:01Z", "EventID": "4625", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "IpAddress": "198.51.100.44", "description": "An account failed to log on (bad password)"},
+  {"timestamp": "2026-12-16T08:10:04Z", "EventID": "4625", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "IpAddress": "198.51.100.44", "description": "An account failed to log on (bad password)"},
+  {"timestamp": "2026-12-16T08:10:07Z", "EventID": "4625", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "IpAddress": "198.51.100.44", "description": "An account failed to log on (bad password)"},
+  {"timestamp": "2026-12-16T08:10:11Z", "EventID": "4625", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "IpAddress": "198.51.100.44", "description": "An account failed to log on (bad password)"},
+  {"timestamp": "2026-12-16T08:10:14Z", "EventID": "4625", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "IpAddress": "198.51.100.44", "description": "An account failed to log on (bad password)"},
+  {"timestamp": "2026-12-16T08:10:19Z", "EventID": "4624", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "IpAddress": "198.51.100.44", "LogonType": 10, "description": "An account was successfully logged on (RemoteInteractive)"},
+  {"timestamp": "2026-12-16T08:10:35Z", "EventID": "4672", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "IpAddress": "198.51.100.44", "description": "Special privileges assigned to new logon: SeDebugPrivilege SeTakeOwnershipPrivilege"},
+  {"timestamp": "2026-12-16T08:11:02Z", "EventID": "4688", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "NewProcessName": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "CommandLine": "powershell.exe -NoP -NonI -ExecutionPolicy Bypass -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA", "description": "A new process has been created: powershell.exe -EncodedCommand"},
+  {"timestamp": "2026-12-16T08:11:45Z", "EventID": "4720", "Computer": "DC-PROD-01", "TargetUserName": "backup_temp_admin", "IpAddress": "198.51.100.44", "description": "A user account was created: backup_temp_admin by svc-finance"},
+  {"timestamp": "2026-12-16T08:12:15Z", "EventID": "1102", "Computer": "DC-PROD-01", "TargetUserName": "svc-finance", "description": "The audit log was cleared"}
+]

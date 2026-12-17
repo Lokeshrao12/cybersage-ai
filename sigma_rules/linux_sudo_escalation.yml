@@ -1,0 +1,23 @@
+title: Linux Privilege Escalation via Sudo or Sudoers Violation
+id: sigma-linux-sudo-escalation
+status: stable
+description: Detects suspicious sudo usage, unauthorized sudo attempts, or root shell escalation on Linux hosts.
+logsource:
+  product: linux
+  category: privilege_escalation
+detection:
+  selection:
+    event_id: "LINUX_PRIV_ESC"
+  selection_cmd:
+    description|contains:
+      - "USER=root"
+      - "not in sudoers"
+      - "usermod"
+      - "/bin/bash"
+  condition: selection and selection_cmd
+level: high
+classification: suspicious_indicator
+confidence: 0.82
+tags:
+  - attack.privilege_escalation
+  - attack.t1548

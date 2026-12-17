@@ -1,0 +1,96 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: cybersage-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-cybersage}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cybersage_password}
+      POSTGRES_DB: ${POSTGRES_DB:-cybersage_db}
+    volumes:
+      - cybersage_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cybersage} -d ${POSTGRES_DB:-cybersage_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  hindsight-db:
+    image: pgvector/pgvector:pg18
+    container_name: cybersage-hindsight-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${HINDSIGHT_DB_USER:-hindsight_user}
+      POSTGRES_PASSWORD: ${HINDSIGHT_DB_PASSWORD:-hindsight_password}
+      POSTGRES_DB: ${HINDSIGHT_DB_NAME:-hindsight_db}
+    volumes:
+      - hindsight_pg_data:/var/lib/postgresql/18/docker
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${HINDSIGHT_DB_USER:-hindsight_user} -d ${HINDSIGHT_DB_NAME:-hindsight_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  hindsight:
+    image: ghcr.io/vectorize-io/hindsight:latest
+    container_name: cybersage-hindsight
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+      - "9999:9999"
+    environment:
+      HINDSIGHT_API_LLM_PROVIDER: groq
+      HINDSIGHT_API_LLM_API_KEY: ${GROQ_API_KEY:-}
+      HINDSIGHT_API_DATABASE_URL: postgresql://${HINDSIGHT_DB_USER:-hindsight_user}:${HINDSIGHT_DB_PASSWORD:-hindsight_password}@hindsight-db:5432/${HINDSIGHT_DB_NAME:-hindsight_db}
+    depends_on:
+      hindsight-db:
+        condition: service_healthy
+
+  redis:
+    image: redis:7-alpine
+    container_name: cybersage-redis
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: cybersage-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      SECRET_KEY: ${SECRET_KEY:-change-me-in-production-64-characters-minimum}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-cybersage}:${POSTGRES_PASSWORD:-cybersage_password}@postgres:5432/${POSTGRES_DB:-cybersage_db}
+      REDIS_URL: redis://redis:6379/0
+      MEMORY_MODE: ${MEMORY_MODE:-hindsight}
+      HINDSIGHT_BASE_URL: http://hindsight:8888
+      HINDSIGHT_API_KEY: ${HINDSIGHT_API_KEY:-}
+      LLM_MODE: ${LLM_MODE:-groq}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      READ_ONLY_INVESTIGATION_MODE: "true"
+      ALLOWED_ORIGINS: http://localhost:3000,http://localhost:5173
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      hindsight:
+        condition: service_started
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: cybersage-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  cybersage_pg_data:
+  hindsight_pg_data:

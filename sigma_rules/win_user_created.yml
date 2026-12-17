@@ -1,0 +1,17 @@
+title: Windows New Account Created (Event ID 4720)
+id: sigma-win-user-created
+status: stable
+description: Detects Windows Event ID 4720 user account creation events.
+logsource:
+  product: windows
+  category: privilege_escalation
+detection:
+  selection:
+    EventID: "4720"
+  condition: selection
+level: high
+classification: suspicious_indicator
+confidence: 0.80
+tags:
+  - attack.persistence
+  - attack.t1136

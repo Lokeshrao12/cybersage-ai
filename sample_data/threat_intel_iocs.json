@@ -1,0 +1,30 @@
+{
+  "198.51.100.44": {
+    "threat_actor": "SYNTH-APT-CRED",
+    "feed": "CyberSage Synthetic Threat Feed",
+    "reputation": "malicious",
+    "confidence": 0.92,
+    "notes": "Synthetic RFC 5737 test IP simulating credential-stuffing infrastructure"
+  },
+  "203.0.113.77": {
+    "threat_actor": "SYNTH-BOTNET-07",
+    "feed": "CyberSage Synthetic Threat Feed",
+    "reputation": "malicious",
+    "confidence": 0.90,
+    "notes": "Synthetic TEST-NET-3 IP simulating SSH brute-force botnet"
+  },
+  "198.51.100.89": {
+    "threat_actor": "SYNTH-WEB-SCANNER",
+    "feed": "CyberSage Synthetic Threat Feed",
+    "reputation": "malicious",
+    "confidence": 0.88,
+    "notes": "Synthetic TEST-NET-2 IP simulating automated SQLi/XSS scanner"
+  },
+  "192.0.2.150": {
+    "threat_actor": "SYNTH-LATERAL-C2",
+    "feed": "CyberSage Synthetic Threat Feed",
+    "reputation": "malicious",
+    "confidence": 0.91,
+    "notes": "Synthetic TEST-NET-1 IP simulating remote management lateral movement"
+  }
+}

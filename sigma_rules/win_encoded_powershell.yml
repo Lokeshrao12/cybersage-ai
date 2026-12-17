@@ -1,0 +1,23 @@
+title: Suspicious Encoded PowerShell Execution
+id: sigma-win-encoded-powershell
+status: stable
+description: Detects PowerShell execution using encoded commands or Base64 decoding flags commonly used in obfuscated payloads.
+logsource:
+  product: windows
+  category: process_execution
+detection:
+  selection_eid:
+    EventID: "4688"
+  selection_cmd:
+    CommandLine|contains:
+      - "-enc"
+      - "-encodedcommand"
+      - "frombase64string"
+      - "bypass"
+  condition: selection_eid and selection_cmd
+level: high
+classification: suspicious_indicator
+confidence: 0.85
+tags:
+  - attack.execution
+  - attack.t1059.001

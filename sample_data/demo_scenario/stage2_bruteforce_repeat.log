@@ -1,0 +1,6 @@
+2026-12-16T14:30:01Z app-db-02 sshd[9201]: Failed password for svc-backup from 198.51.100.44 port 55101 ssh2
+2026-12-16T14:30:03Z app-db-02 sshd[9201]: Failed password for svc-backup from 198.51.100.44 port 55102 ssh2
+2026-12-16T14:30:05Z app-db-02 sshd[9201]: Failed password for svc-backup from 198.51.100.44 port 55103 ssh2
+2026-12-16T14:30:07Z app-db-02 sshd[9201]: Failed password for svc-backup from 198.51.100.44 port 55104 ssh2
+2026-12-16T14:30:09Z app-db-02 sshd[9201]: Failed password for svc-backup from 198.51.100.44 port 55105 ssh2
+2026-12-16T14:30:14Z app-db-02 sshd[9201]: Accepted password for svc-backup from 198.51.100.44 port 55106 ssh2

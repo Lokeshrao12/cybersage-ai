@@ -1,0 +1,22 @@
+title: Special Privileges Assigned to New Logon (Windows 4672)
+id: sigma-win-special-privileges
+status: stable
+description: Identifies assignment of special administrative privileges (SeDebugPrivilege / SeTakeOwnershipPrivilege) on logon.
+logsource:
+  product: windows
+  category: privilege_escalation
+detection:
+  selection_eid:
+    EventID: "4672"
+  selection_priv:
+    description|contains:
+      - "SeDebugPrivilege"
+      - "SeLoadDriverPrivilege"
+      - "Administrator"
+  condition: selection_eid and selection_priv
+level: medium
+classification: suspicious_indicator
+confidence: 0.72
+tags:
+  - attack.privilege_escalation
+  - attack.t1548
